@@ -21,6 +21,14 @@
     "form-validation"
   ],
   "license": "MIT",
+  "homepage": "https://phani19s.github.io/Phani_Validations/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phani19s/Phani_Validations.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phani19s/Phani_Validations/issues"
+  },
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

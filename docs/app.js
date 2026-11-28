@@ -9,6 +9,7 @@ const PAGE_META = Object.fromEntries(
 );
 
 let currentPageId = 'intro';
+let activePlaygroundPreset = 'config';
 let searchSelectedIdx = 0;
 
 function escapeHtml(str) {
@@ -51,15 +52,35 @@ function highlightCode(code, lang = 'js') {
   });
 }
 
-function renderCodeBlock(code, lang = 'js') {
+function renderCodeBlock(code, lang = 'js', preset = null) {
   const id = `code-${Math.random().toString(36).slice(2, 9)}`;
   return `
     <div class="code-block">
       <div class="code-header">
         <span>${escapeHtml(lang)}</span>
-        <button class="copy-btn" type="button" data-copy-target="${id}">Copy</button>
+        <div class="code-actions">
+          ${preset ? `<button class="try-btn" type="button" data-try-preset="${escapeHtml(preset)}">Try it Live ▶</button>` : ''}
+          <button class="copy-btn" type="button" data-copy-target="${id}">Copy</button>
+        </div>
       </div>
       <pre><code id="${id}">${highlightCode(code, lang)}</code></pre>
+    </div>
+  `;
+}
+
+function renderInstallBox() {
+  return `
+    <div class="install-box">
+      <div class="install-tabs">
+        <div class="install-tab-list" role="tablist">
+          <button type="button" class="install-tab active" data-install-cmd="npm install phani-validations">npm</button>
+          <button type="button" class="install-tab" data-install-cmd="pnpm add phani-validations">pnpm</button>
+          <button type="button" class="install-tab" data-install-cmd="yarn add phani-validations">yarn</button>
+          <button type="button" class="install-tab" data-install-cmd="bun add phani-validations">bun</button>
+        </div>
+        <button class="copy-btn" type="button" data-copy-target="install-cmd-code">Copy</button>
+      </div>
+      <pre class="install-cmd"><code id="install-cmd-code">${highlightCode('npm install phani-validations', 'bash')}</code></pre>
     </div>
   `;
 }
@@ -140,8 +161,25 @@ function renderBlock(block) {
             .join('')}
         </div>
       `;
+    case 'install':
+      return renderInstallBox();
+    case 'steps':
+      return `
+        <div class="steps-grid">
+          ${block.items
+            .map(
+              (s) => `
+              <div class="step-card">
+                <span class="step-num">${escapeHtml(s.num)}</span>
+                <h4>${escapeHtml(s.title)}</h4>
+                <p>${escapeHtml(s.desc)}</p>
+              </div>`
+            )
+            .join('')}
+        </div>
+      `;
     case 'code':
-      return renderCodeBlock(block.code, block.lang || 'js');
+      return renderCodeBlock(block.code, block.lang || 'js', block.preset || null);
     case 'table':
       return `
         <div class="table-wrap">
@@ -393,7 +431,7 @@ function wirePlayground() {
   schemaEl.addEventListener('input', scheduleRun);
   inputEl.addEventListener('input', scheduleRun);
 
-  loadPreset('config');
+  loadPreset(activePlaygroundPreset || 'config');
 }
 
 function renderSidebar() {
@@ -504,6 +542,10 @@ function renderPage(pageId, scrollToTop = true) {
   renderPager(resolvedId);
   closeMobileSidebar();
 
+  document.querySelectorAll('.top-links .top-link').forEach((link) => {
+    link.classList.toggle('active', link.dataset.nav === resolvedId);
+  });
+
   if (scrollToTop) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -604,6 +646,27 @@ function renderSearchResults(query) {
 
 // Global event wiring
 document.addEventListener('click', (e) => {
+  const tryBtn = e.target.closest('[data-try-preset]');
+  if (tryBtn) {
+    activePlaygroundPreset = tryBtn.dataset.tryPreset;
+    navigateTo('playground');
+    return;
+  }
+
+  const installTab = e.target.closest('[data-install-cmd]');
+  if (installTab) {
+    const cmd = installTab.dataset.installCmd;
+    const codeEl = document.getElementById('install-cmd-code');
+    if (codeEl) {
+      codeEl.innerHTML = highlightCode(cmd, 'bash');
+    }
+    installTab
+      .closest('.install-tab-list')
+      .querySelectorAll('.install-tab')
+      .forEach((btn) => btn.classList.toggle('active', btn === installTab));
+    return;
+  }
+
   const navTarget = e.target.closest('[data-nav]');
   if (navTarget) {
     e.preventDefault();

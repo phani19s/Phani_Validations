@@ -107,15 +107,33 @@ export const PAGES = {
         ],
       },
       { type: 'h2', id: 'installation', text: 'Installation' },
+      { type: 'install' },
+      { type: 'h2', id: 'how-it-works', text: '3-Step Quick Guide' },
       {
-        type: 'code',
-        lang: 'bash',
-        code: `npm install phani-validations`,
+        type: 'steps',
+        items: [
+          {
+            num: '1',
+            title: 'Define a Schema or Config',
+            desc: 'Chain rules with v.object({ ... }) or pass a plain JSON config to v.fromConfig(config).',
+          },
+          {
+            num: '2',
+            title: 'Parse or SafeParse',
+            desc: 'Call schema.safeParse(data) or safeParseAsync(data) to coerce, trim, and collect every issue.',
+          },
+          {
+            num: '3',
+            title: 'Render Errors Easily',
+            desc: 'Use result.error.flatten().fieldErrors or drop useValidatedForm() into any React component.',
+          },
+        ],
       },
       { type: 'h2', id: 'quick-example', text: 'Quick Example' },
       {
         type: 'code',
         lang: 'js',
+        preset: 'chainable',
         code: `import { v } from "phani-validations";
 
 const userSchema = v.object({
@@ -639,6 +657,7 @@ const rangeSchema = v.object({
       {
         type: 'code',
         lang: 'js',
+        preset: 'conditional',
         code: `const taxSchema = v.object({
   country: v.string().required(),
   taxId: v.string()
@@ -697,6 +716,7 @@ taxSchema.safeParse({ country: "India", taxId: "ABCDE1234F" }); // success: true
       {
         type: 'code',
         lang: 'js',
+        preset: 'config',
         code: `import { v } from "phani-validations";
 
 const formConfig = {
