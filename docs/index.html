@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>phani-validations — Dynamic Schema Validation Library</title>
+    <meta
+      name="description"
+      content="Zero-dependency, Zod-style dynamic schema validation engine for JavaScript, TypeScript, Node.js, and React — with config-driven schemas and 34 predefined validators."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Announcement Banner -->
+    <div id="announcement-bar" class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="diamond-dot" aria-hidden="true">◆</span>
+        <span>
+          <strong>phani-validations v1.4.0</strong> is out! Generic
+          <code>v.fromConfig()</code> schemas &amp; optional
+          <code>phani-validations/react</code> hook.
+        </span>
+        <a href="#config-driven" class="announcement-link" data-nav="config-driven">Explore v1.4 →</a>
+      </div>
+      <button id="close-banner" class="banner-close" aria-label="Dismiss announcement">×</button>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="Open navigation">☰</button>
+      <a href="#intro" class="mobile-brand" data-nav="intro">
+        <span class="brand-mini-icon">V</span>
+        <span>phani-validations</span>
+      </a>
+      <button id="mobile-search-btn" class="icon-btn" aria-label="Search docs">⌕</button>
+    </header>
+
+    <div class="layout">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+        <div class="sidebar-top">
+          <a href="#intro" class="brand-header" data-nav="intro">
+            <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="pvGrad" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#60A5FA" />
+                  <stop offset="0.55" stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M18 3L31 10.5L27 26.5L18 33L9 26.5L5 10.5L18 3Z"
+                fill="url(#pvGrad)"
+                stroke="#93C5FD"
+                stroke-width="1.5"
+              />
+              <path
+                d="M11.5 13L18 24.5L24.5 13"
+                stroke="#FFFFFF"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="brand-meta">
+              <span class="brand-title">phani-validations</span>
+              <span class="brand-sub">v1.4.0 · Zero Dependencies</span>
+            </div>
+          </a>
+
+          <button id="open-search" class="search-trigger" type="button">
+            <span class="search-left">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span>Search methods…</span>
+            </span>
+            <span class="kbd-group">
+              <kbd>Ctrl</kbd>
+              <kbd>K</kbd>
+            </span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+        <div class="sidebar-footer">
+          <a
+            href="https://www.npmjs.com/package/phani-validations"
+            target="_blank"
+            rel="noreferrer"
+            class="npm-link"
+            title="View on npm"
+          >
+            <span class="npm-badge">npm</span>
+            <span>phani-validations</span>
+          </a>
+          <div class="theme-toggle" role="group" aria-label="Color theme">
+            <button id="theme-light" class="theme-btn" type="button" title="Light theme" aria-label="Light theme">
+              ☀
+            </button>
+            <button id="theme-dark" class="theme-btn active" type="button" title="Dark theme" aria-label="Dark theme">
+              ☾
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Center Content -->
+      <main id="main-content" class="main-content">
+        <article id="doc-article" class="doc-article"></article>
+
+        <footer class="doc-footer">
+          <div id="pager" class="pager"></div>
+          <p class="footer-note">
+            <strong>phani-validations</strong> · MIT License · Created by Phani · Zero runtime dependencies · Dual ESM + CJS + TypeScript
+          </p>
+        </footer>
+      </main>
+
+      <!-- Right Sidebar: On This Page -->
+      <aside class="toc-sidebar" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-title">☰ On this page</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Floating Quick-Launch Playground Button -->
+    <button id="fab-playground" class="fab-playground" type="button" data-nav="playground">
+      <span>Live Playground</span>
+      <span class="fab-icon" aria-hidden="true">◆</span>
+    </button>
+
+    <!-- Search Modal (Ctrl + K) -->
+    <div id="search-modal" class="search-modal" hidden>
+      <div class="search-backdrop" id="search-backdrop"></div>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+        <div class="search-input-row">
+          <span class="search-modal-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search methods, schema types, config rules, React hook..."
+            autocomplete="off"
+          />
+          <kbd class="esc-kbd">ESC</kbd>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

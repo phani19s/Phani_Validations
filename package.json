@@ -1,0 +1,80 @@
+{
+  "name": "phani-validations",
+  "version": "1.4.0",
+  "description": "Lightweight, zero-dependency JavaScript/TypeScript dynamic schema validation engine (Zod-like) plus predefined validators for emails, passwords, numbers, digits, alphabets, alphanumeric strings, special characters, and more.",
+  "author": "Phani",
+  "keywords": [
+    "validation",
+    "validator",
+    "schema",
+    "schema-validation",
+    "zod-like",
+    "async-validation",
+    "conditional-validation",
+    "email",
+    "password",
+    "alphanumeric",
+    "alphabets",
+    "digits",
+    "numbers",
+    "special-characters",
+    "form-validation"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react/index.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/esm/react/index.d.ts",
+        "default": "./dist/esm/react/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/react/index.d.ts",
+        "default": "./dist/cjs/react/index.js"
+      }
+    }
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.js test/*.test.cjs",
+    "docs:build": "npm run build && node scripts/build-docs.mjs",
+    "docs:dev": "npm run docs:build && node scripts/serve-docs.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
